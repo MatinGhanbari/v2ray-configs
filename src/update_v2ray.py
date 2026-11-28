@@ -1,8 +1,16 @@
 import base64
+import os
 
 from contents.content_manager import ContentManager
 from settings.setting import SETTINGS
-from utils.utils import *
+from utils.utils import (
+    decode_dirs_links,
+    decode_files_links,
+    decode_telegram_links,
+    ensure_directories_exist,
+    filter_for_protocols,
+    shuffle_configs,
+)
 
 def update_v2ray():
     content_manager = ContentManager()
