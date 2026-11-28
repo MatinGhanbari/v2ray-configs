@@ -8,7 +8,11 @@ def update_v2ray():
     content_manager = ContentManager()
     output_folder, base64_folder, _, _ = ensure_directories_exist()
 
-    combined_data = decode_files_links(SETTINGS['sources']['files']) + decode_dirs_links(SETTINGS['sources']['dirs'])
+    combined_data = (
+        decode_files_links(SETTINGS['sources']['files'])
+        + decode_dirs_links(SETTINGS['sources']['dirs'])
+        + decode_telegram_links(SETTINGS['sources'].get('telegram', []))
+    )
     merged_configs = filter_for_protocols(combined_data, SETTINGS['protocols'])
     shuffled_configs = shuffle_configs(merged_configs, n=4)[:int(SETTINGS['all_configs_limit'])-1]
 
